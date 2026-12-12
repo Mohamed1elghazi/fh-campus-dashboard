@@ -1,20 +1,21 @@
-﻿# FH Campus Dashboard 2.0
+# FH Campus Dashboard
 
+Streamlit-Dashboard für den Campus Steinfurt (FH Münster).
 
-Digital campus dashboard for FH Münster (Steinfurt & Münster) built with Python & Streamlit — featuring live weather, Mensa menu, transit routing, and university portals. (Active development / ongoing)
+## Start
+    pip install -r requirements.txt
+    streamlit run app.py
+Unter Windows alternativ: `run.bat` doppelklicken.
 
+## Tests
+    pip install -r requirements-dev.txt
+    pytest
 
-## Installation
-
-Doppelklick auf start_dashboard.bat.
-
-## Adresse
-
-http://localhost:8501
-
-## Internetzugriff
-
-Cloudflare Tunnel kann für den öffentlichen
-Zugriff eingerichtet werden.
-
-Der Computer muss eingeschaltet bleiben.
+## Struktur
+    app.py        Einstieg & Navigation
+    config.py     Konstanten & Links
+    utils.py      Zeit & Begrüßung
+    services/     Datenquellen (Wetter)
+    ui/           Styling & Komponenten
+    views/        Eine Datei pro Seite
+    tests/        Automatische Tests
