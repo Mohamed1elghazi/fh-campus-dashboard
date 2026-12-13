@@ -35,9 +35,6 @@ class Link:
 # --- Externe Ressourcen ------------------------------------------------------
 MENSA = Link("Mensa Steinfurt", "https://mensa-st.bburke.de/",
              "Speiseplan Steinfurt", "🍽️")
-TRANSPORT = Link("Bus & Bahn Münsterland",
-                 "https://www.bus-und-bahn-im-muensterland.de/",
-                 "Verbindungen nach Münster", "🚆")
 DEUTSCHE_BAHN = Link("Deutsche Bahn", "https://www.bahn.de/",
                      "Fernverkehr & Tickets", "🚄")
 EVENTS_STEINFURT = Link("Stadt Steinfurt",
@@ -62,5 +59,5 @@ OPEN_METEO = Link("Open-Meteo", "https://open-meteo.com/",
                   "Quelle der Wetterdaten", "🌍")
 
 PORTALS = [FH_MUENSTER, MYFH, LIBRARY, STUDIERENDENWERK, HOCHSCHULSPORT]
-QUICK_LINKS = [MENSA, TRANSPORT, EVENTS_STEINFURT]
+QUICK_LINKS = [MENSA, DEUTSCHE_BAHN, EVENTS_STEINFURT]
 EVENT_LINKS = [EVENTS_STEINFURT, EVENTS_MUENSTER, FH_MUENSTER]

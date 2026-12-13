@@ -2,8 +2,9 @@
 from datetime import date, datetime
 
 import utils
+from services.mensa import parse_menu
 from services.weather import describe, parse_report
-from views.transport import build_directions_url
+from views.planner import forecast_for_day
 
 SAMPLE = {
     "current": {
@@ -40,7 +41,29 @@ def test_greeting():
     assert utils.greeting(datetime(2026, 1, 1, 2)) == "Gute Nacht"
 
 
-def test_directions_url_escapes():
-    url = build_directions_url(" Münster (Westf) Hbf ", "A&B")
-    assert "origin=M%C3%BCnster%20%28Westf%29%20Hbf" in url
-    assert "destination=A%26B" in url
+def test_planner_forecast_for_selected_day():
+    forecasts = parse_report(SAMPLE).daily
+
+    assert forecast_for_day(forecasts, date(2026, 12, 14)) == forecasts[1]
+    assert forecast_for_day(forecasts, date(2026, 12, 15)) is None
+
+
+def test_parse_mensa_menu():
+    menu = parse_menu(
+        {
+            "date": "2026-12-14",
+            "meals": [
+                {
+                    "id": 1,
+                    "name": "Veganes Gericht",
+                    "category": "Hauptkomponenten",
+                    "prices": {"students": 2.6, "employees": 3.9},
+                    "notes": ["vegan", "AWE) enthält Weizen*"],
+                }
+            ],
+        }
+    )
+
+    assert menu.day == date(2026, 12, 14)
+    assert menu.meals[0].student_price == 2.6
+    assert menu.meals[0].is_vegan

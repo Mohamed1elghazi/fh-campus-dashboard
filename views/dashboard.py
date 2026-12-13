@@ -4,7 +4,7 @@ import streamlit as st
 import config
 import utils
 from services.weather import get_weather
-from ui.components import embed, footer, link_grid, page_header
+from ui.components import footer, link_grid, page_header
 
 
 def render() -> None:
@@ -27,9 +27,6 @@ def render() -> None:
     st.divider()
     st.subheader("Dein Campus")
     link_grid(config.QUICK_LINKS)
-
-    with st.expander("🍴 Speiseplan direkt anzeigen"):
-        embed(config.MENSA, height=500)
 
     st.divider()
     st.subheader("🎓 Hochschulportale")

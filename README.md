@@ -17,5 +17,5 @@ Unter Windows alternativ: `run.bat` doppelklicken.
     utils.py      Zeit & Begrüßung
     services/     Datenquellen (Wetter)
     ui/           Styling & Komponenten
-    views/        Eine Datei pro Seite
+    views/        Eine Datei pro Seite (inkl. Tagesplan)
     tests/        Automatische Tests

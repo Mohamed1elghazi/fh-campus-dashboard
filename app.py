@@ -13,7 +13,7 @@ import sys
 import streamlit as st
 from streamlit import runtime
 from ui.styles import inject_styles
-from views import about, dashboard, events, fh, mensa, transport, weather
+from views import about, dashboard, events, fh, mensa, planner, transport, weather
 
 
 
@@ -36,8 +36,10 @@ navigation = st.navigation(
         "Campus": [
             st.Page(dashboard.render, title="Dashboard", icon="🏠",
                     url_path="dashboard", default=True),
+            st.Page(planner.render, title="Tagesplan", icon="🗓️",
+                    url_path="tagesplan"),
             st.Page(mensa.render, title="Mensa", icon="🍽️", url_path="mensa"),
-            st.Page(transport.render, title="Zug & Bus", icon="🚆",
+            st.Page(transport.render, title="Deutsche Bahn", icon="🚄",
                     url_path="mobilitaet"),
             st.Page(events.render, title="Veranstaltungen", icon="📅",
                     url_path="events"),
