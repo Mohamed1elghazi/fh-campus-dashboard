@@ -1,3 +1,5 @@
+import streamlit as st
+
 import config
 from ui.components import footer, page_header
 
