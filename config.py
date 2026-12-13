@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 APP_NAME = "FH Campus Dashboard"
-APP_VERSION = "3.0"
+APP_VERSION = "2.0"
 
 # --- Standort & Wetter -------------------------------------------------------
 LOCATION_NAME = "Steinfurt"

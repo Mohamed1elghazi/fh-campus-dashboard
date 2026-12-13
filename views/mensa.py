@@ -13,11 +13,21 @@ def _format_price(value: float) -> str:
 def render() -> None:
     page_header(f"🍽️ {config.MENSA.label}", "Aktuelle Gerichte, Preise und Hinweise")
 
-    selected_day = st.date_input(
-        "Tag auswählen",
-        value=utils.now().date(),
-        key="mensa_selected_day",
-    )
+    controls_col, content_col = st.columns([1, 3], gap="large")
+    with controls_col:
+        with st.container(border=True):
+            st.markdown("**Datum**")
+            selected_day = st.date_input(
+                "Tag auswählen",
+                value=utils.now().date(),
+                key="mensa_selected_day",
+                label_visibility="collapsed",
+            )
+            st.caption("Speiseplan für den gewählten Tag")
+    with content_col:
+        st.markdown("### Angebot")
+        st.caption("Hauptgerichte und Beilagen in übersichtlicher Darstellung")
+
     menu = get_menu(selected_day)
 
     if menu is None:

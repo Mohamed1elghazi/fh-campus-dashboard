@@ -1,16 +1,17 @@
-"""Globales Styling mit einer ruhigen, macOS-inspirierten Oberfläche."""
+"""Globales Styling für eine ruhige, übersichtliche Campus-Oberfläche."""
 import streamlit as st
 
 _CSS = """
 <style>
 :root {
-    --mac-bg: #F5F5F7;
-    --mac-card: rgba(255, 255, 255, 0.82);
-    --mac-border: rgba(0, 0, 0, 0.09);
-    --mac-text: #1D1D1F;
-    --mac-muted: #6E6E73;
-    --mac-blue: #007AFF;
-    --mac-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    --campus-bg: #F4F7F5;
+    --campus-card: #FFFFFF;
+    --campus-border: #DEE7E2;
+    --campus-text: #18322B;
+    --campus-muted: #687B74;
+    --campus-green: #087F5B;
+    --campus-green-soft: #E3F3EC;
+    --campus-shadow: 0 10px 30px rgba(24, 50, 43, 0.07);
 }
 
 html,
@@ -18,36 +19,38 @@ body,
 [class*="stApp"] {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
                  "SF Pro Text", "Segoe UI", sans-serif;
-    color: var(--mac-text);
+    color: var(--campus-text);
 }
 
 .stApp {
     background:
-        radial-gradient(circle at 12% 8%, rgba(0, 122, 255, 0.07), transparent 28%),
-        radial-gradient(circle at 88% 18%, rgba(175, 82, 222, 0.05), transparent 24%),
-        var(--mac-bg);
+        linear-gradient(135deg, rgba(8, 127, 91, 0.035), transparent 34%),
+        var(--campus-bg);
 }
 
 .block-container {
-    max-width: 1220px;
-    padding: 2.25rem 2.25rem 3.5rem;
+    max-width: 1180px;
+    padding: 2.5rem 2.25rem 4rem;
 }
 
 h1,
 h2,
 h3 {
-    color: var(--mac-text);
-    letter-spacing: -0.025em;
+    color: var(--campus-text);
+    letter-spacing: -0.03em;
 }
 
 h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
     font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 0.35rem;
 }
 
 h2 {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     font-weight: 650;
+    margin-top: 0.25rem;
 }
 
 h3 {
@@ -56,79 +59,82 @@ h3 {
 }
 
 [data-testid="stCaptionContainer"] {
-    color: var(--mac-muted);
+    color: var(--campus-muted);
 }
 
 [data-testid="stSidebar"] {
-    background: rgba(247, 247, 249, 0.78);
-    border-right: 1px solid var(--mac-border);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    background: rgba(255, 255, 255, 0.94);
+    border-right: 1px solid var(--campus-border);
 }
 
 [data-testid="stSidebar"] > div {
-    padding-top: 1.25rem;
+    padding-top: 1.1rem;
 }
 
 [data-testid="stSidebarNav"] {
-    gap: 0.25rem;
+    gap: 0.18rem;
+    margin-top: 0.35rem;
 }
 
 [data-testid="stSidebarNav"] a {
-    border-radius: 10px;
-    color: var(--mac-text);
-    padding: 0.55rem 0.7rem;
+    border-radius: 11px;
+    color: var(--campus-text);
+    padding: 0.62rem 0.75rem;
+    margin: 0.08rem 0;
     transition: background 150ms ease, transform 150ms ease;
 }
 
 [data-testid="stSidebarNav"] a:hover {
-    background: rgba(0, 122, 255, 0.08);
-    transform: translateX(2px);
+    background: #EEF5F1;
+    transform: translateX(1px);
 }
 
 [data-testid="stSidebarNav"] a[aria-current="page"] {
-    background: rgba(0, 122, 255, 0.12);
-    color: var(--mac-blue);
+    background: var(--campus-green-soft);
+    color: var(--campus-green);
     font-weight: 600;
 }
 
 [data-testid="stMetric"] {
-    background: var(--mac-card);
-    padding: 1rem 1.1rem;
-    border-radius: 18px;
-    border: 1px solid var(--mac-border);
-    box-shadow: var(--mac-shadow);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: var(--campus-card);
+    padding: 1.05rem 1.1rem;
+    border-radius: 16px;
+    border: 1px solid var(--campus-border);
+    box-shadow: var(--campus-shadow);
 }
 
 [data-testid="stMetricLabel"] {
-    color: var(--mac-muted);
+    color: var(--campus-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
 }
 
 [data-testid="stMetricValue"] {
-    color: var(--mac-text);
+    color: var(--campus-text);
     font-weight: 650;
 }
 
 [data-testid="stVerticalBlockBorderWrapper"] {
-    border-radius: 18px;
+    border-radius: 16px;
 }
 
 [data-testid="stVerticalBlockBorderWrapper"] > div {
-    border-radius: 18px;
+    border-radius: 16px;
+}
+
+[data-testid="stContainer"][data-aria-label],
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: transparent;
 }
 
 [data-testid="stForm"],
 [data-testid="stExpander"],
 [data-testid="stNotification"],
 [data-testid="stAlert"] {
-    background: var(--mac-card);
-    border: 1px solid var(--mac-border);
-    border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: var(--campus-card);
+    border: 1px solid var(--campus-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(24, 50, 43, 0.04);
 }
 
 [data-testid="stForm"] {
@@ -142,10 +148,10 @@ h3 {
 div[data-testid="stButton"] > button,
 div[data-testid="stLinkButton"] > a,
 div[data-testid="stFormSubmitButton"] > button {
-    border: 1px solid var(--mac-border);
-    border-radius: 10px;
-    min-height: 2.45rem;
-    font-weight: 550;
+    border: 1px solid var(--campus-border);
+    border-radius: 11px;
+    min-height: 2.5rem;
+    font-weight: 600;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
 }
@@ -159,40 +165,87 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 div[data-testid="stFormSubmitButton"] > button,
 div[data-testid="stLinkButton"] > a[kind="primary"] {
-    background: var(--mac-blue);
-    border-color: var(--mac-blue);
+    background: var(--campus-green);
+    border-color: var(--campus-green);
     color: #FFFFFF;
 }
 
 div[data-testid="stTextInput"] input,
 div[data-testid="stDateInput"] input,
 div[data-testid="stTimeInput"] input {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid var(--mac-border);
-    border-radius: 10px;
-    color: var(--mac-text);
+    background: #FFFFFF;
+    border: 1px solid var(--campus-border);
+    border-radius: 11px;
+    color: var(--campus-text);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.025);
 }
 
 div[data-testid="stTextInput"] input:focus,
 div[data-testid="stDateInput"] input:focus,
 div[data-testid="stTimeInput"] input:focus {
-    border-color: var(--mac-blue);
-    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+    border-color: var(--campus-green);
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
 }
 
 hr {
-    border-color: var(--mac-border);
-    margin: 1.8rem 0;
+    border-color: var(--campus-border);
+    margin: 1.65rem 0;
+}
+
+.campus-hero {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #D5E4DC;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #EDF7F2 100%);
+    padding: 1.25rem 1.35rem;
+    margin: 0 0 1.35rem;
+}
+
+.campus-hero-eyebrow {
+    color: var(--campus-green);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.campus-hero-weather {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.55rem;
+}
+
+.campus-hero-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.campus-hero-main {
+    font-size: 1.75rem;
+    font-weight: 750;
+    line-height: 1.1;
+}
+
+.campus-hero-detail {
+    color: var(--campus-muted);
+    font-size: 0.92rem;
+    margin-top: 0.2rem;
 }
 
 @media (max-width: 768px) {
     .block-container {
-        padding: 1.25rem 1rem 2.5rem;
+        padding: 1.1rem 1rem 2.5rem;
     }
 
     [data-testid="stMetric"] {
         border-radius: 14px;
+    }
+
+    .campus-hero {
+        border-radius: 16px;
+        padding: 1.1rem;
     }
 }
 
